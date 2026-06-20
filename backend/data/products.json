@@ -1,0 +1,58 @@
+[
+    {
+      "id": 1,
+      "name": "PUBG UC Recharge",
+      "price": 800,
+      "category": "Direct Recharge",
+      "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
+      "description": "Instant UC top-up for PUBG Mobile accounts."
+    },
+    {
+      "id": 2,
+      "name": "Free Fire Diamonds",
+      "price": 500,
+      "category": "Direct Recharge",
+      "image": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80",
+      "description": "Fast and secure diamond recharge for Free Fire."
+    },
+    {
+      "id": 3,
+      "name": "Steam Gift Card",
+      "price": 2000,
+      "category": "Gift Cards",
+      "image": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
+      "description": "Digital Steam wallet gift card for games and add-ons."
+    },
+    {
+      "id": 4,
+      "name": "PlayStation Gift Card",
+      "price": 3000,
+      "category": "Gift Cards",
+      "image": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80",
+      "description": "Top up your PlayStation wallet instantly."
+    },
+    {
+      "id": 5,
+      "name": "PlayStation 5",
+      "price": 80000,
+      "category": "Consoles",
+      "image": "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80",
+      "description": "Next-gen gaming console with immersive performance."
+    },
+    {
+      "id": 6,
+      "name": "Gaming Headset",
+      "price": 6000,
+      "category": "Accessories",
+      "image": "https://images.unsplash.com/photo-1612444530582-fc66183b16f7?auto=format&fit=crop&w=800&q=80",
+      "description": "Comfortable gaming headset with powerful sound."
+    },
+    {
+      "id": 7,
+      "name": "Netflix Subscription",
+      "price": 1500,
+      "category": "Subscriptions",
+      "image": "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=800&q=80",
+      "description": "Digital subscription plan for streaming entertainment."
+    }
+  ]

@@ -1,0 +1,217 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  KHALTI
+  ESEWA
+  FONEPAY
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  EXPIRED
+}
+
+enum CodeStatus {
+  AVAILABLE
+  RESERVED
+  SOLD
+  DISABLED
+}
+
+enum FulfillmentMode {
+  MANUAL
+  AUTO
+}
+
+model GiftCardCode {
+  id     String     @id @default(cuid())
+  code   String
+  status CodeStatus @default(AVAILABLE)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  orderId String?
+  order   Order?  @relation(fields: [orderId], references: [id])
+
+  soldAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  cartItems     CartItem[]
+  wishlistItems WishlistItem[]
+  orders        Order[]
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  products Product[]
+}
+
+model Product {
+  id               String   @id @default(cuid())
+  name             String
+  slug             String   @unique
+  description      String
+  image            String
+  type             String
+  basePrice        Int?
+  costPrice        Int?
+  requiresPlayerId Boolean  @default(false)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  automationSupported Boolean @default(false)
+  fulfillmentMode FulfillmentMode @default(MANUAL)
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  variants      ProductVariant[]
+  wishlistItems WishlistItem[]
+  cartItems     CartItem[]
+  orderItems    OrderItem[]
+
+  stockQuantity Int            @default(0)
+  giftCodes     GiftCardCode[]
+
+}
+
+model ProductVariant {
+  id        String  @id @default(cuid())
+  label     String
+  price     Int
+  costPrice Int?
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  supplierGameCode      String?
+  supplierCatalogueName String?
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  quantity  Int      @default(1)
+  playerId  String?
+  extraInfo String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  variantId String?
+  variant   ProductVariant? @relation(fields: [variantId], references: [id])
+
+  @@unique([userId, productId, variantId, playerId])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique
+  status      OrderStatus @default(PENDING)
+  totalAmount Int
+  fullName    String
+  email       String
+  phone       String
+  address     String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  paymentMethod        PaymentMethod?
+  paymentStatus        PaymentStatus  @default(PENDING)
+  paymentSessionId     String?
+  gatewayTransactionId String?
+  gatewayReference     String?
+  paidAt               DateTime?
+
+  items OrderItem[]
+
+  giftCodes GiftCardCode[]
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  productName  String
+  productImage String
+  quantity     Int     @default(1)
+  unitPrice    Int
+  purchaseCost Int?
+  totalPrice   Int
+  variantLabel String?
+  playerId     String?
+  extraInfo    String?
+  supplierName    String?
+  supplierOrderId String?
+  supplierStatus  String?
+  supplierMessage String?
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+
+  variantId String?
+  variant   ProductVariant? @relation(fields: [variantId], references: [id])
+}
